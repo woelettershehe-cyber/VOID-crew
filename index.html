@@ -5,7 +5,9 @@
 <title>VOID CREW — Free4Talk</title>
 <style>
 :root{--bg:#080d18;--panel:#101a2b;--panel2:#17243a;--line:#293a55;--muted:#91a4bd;--white:#eef5ff;--cyan:#55e6e0;--red:#ff647c;--green:#7de3a1;--gold:#ffc96b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1d3553 0,#0b1424 48%,#070b13 100%);color:var(--white);font:14px/1.45 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif;min-height:100vh}
+*{box-sizing:border-box;cursor:default}
+input,textarea{cursor:text}
+button{cursor:pointer}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1d3553 0,#0b1424 48%,#070b13 100%);color:var(--white);font:14px/1.45 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif;min-height:100vh}
 button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#1a2b43;color:var(--white);border-radius:10px;padding:10px 14px;transition:.15s}
 button:hover{filter:brightness(1.2);transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}
 .primary{background:linear-gradient(135deg,#27b9bb,#4d8ee8);border:0;color:#06111b;font-weight:900}.danger{background:#552333;border-color:#9b3c53}.good{background:#173c34;border-color:#28745e}
@@ -99,7 +101,7 @@ window.addEventListener('message',e=>{if(e.source!==parent||e.origin!==ORIGIN)re
  if(m.cmd==='ME'){me=m.data;ownerId=me?.role==='OWNER'?me.id:ownerId;setConnection('CONNECTED · '+(me?.role||'PLAYER'));roster()}
  if(m.cmd==='PARTICIPANT_LIST'){people=Array.isArray(m.data)?m.data:[];if(isOwner())ownerId=me.id;else ownerId=people.find(p=>p.role==='OWNER')?.id||ownerId;roster();if(state)render()}
  if(m.cmd==='DISPLAY_MODE'){display=m.data;if(display==='MINIMIZED'){}}
- if(m.cmd==='READY'){ready=true;setConnection('READY · FREE4TALK');parent.postMessage({cmd:'READY'},ORIGIN)}
+if(m.cmd==='READY'){ready=true;setConnection('READY · FREE4TALK')}
  if(m.cmd==='MESSAGE'){let d=m.data;if(!d||typeof d!=='object')return;if(d.type==='ACTION'&&isOwner())handleAction(m.from,d.action);if(d.type==='STATE'&&!isOwner()){state=d.state;render()}if(d.type==='RESET'&&!isOwner()){state=null;screen('lobby');roster()}}
 });
 parent.postMessage({cmd:'READY'},ORIGIN);
