@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOID CREW — Free4Talk</title>
+<style>
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#17243a;--line:#293a55;--muted:#91a4bd;--white:#eef5ff;--cyan:#55e6e0;--red:#ff647c;--green:#7de3a1;--gold:#ffc96b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1d3553 0,#0b1424 48%,#070b13 100%);color:var(--white);font:14px/1.45 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#1a2b43;color:var(--white);border-radius:10px;padding:10px 14px;transition:.15s}
+button:hover{filter:brightness(1.2);transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.primary{background:linear-gradient(135deg,#27b9bb,#4d8ee8);border:0;color:#06111b;font-weight:900}.danger{background:#552333;border-color:#9b3c53}.good{background:#173c34;border-color:#28745e}
+header{height:58px;border-bottom:1px solid #26364c;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#08101dcc;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}
+.brand{font-weight:1000;letter-spacing:3px;font-size:16px}.brand span{color:var(--cyan)}.status{color:var(--muted);font-size:11px}
+main{width:min(1100px,94vw);margin:26px auto 50px}.screen{display:none}.screen.active{display:block}
+h1{font-size:clamp(25px,4vw,40px);letter-spacing:-1px;margin:0 0 8px}h2{font-size:17px;margin:0 0 14px}.sub{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.panel{background:linear-gradient(145deg,#121f32f2,#0e1726f2);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 18px 50px #0003}
+.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.player{display:flex;align-items:center;gap:10px;background:#17253a;border:1px solid #2b3e58;border-radius:12px;padding:10px;min-width:0}.player .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.avatar{width:30px;height:34px;border-radius:12px 12px 10px 10px;background:var(--c,#47b8ca);position:relative;flex:none;box-shadow:inset -5px -4px #0002}.avatar:before{content:"";position:absolute;width:17px;height:9px;border-radius:10px;background:#c9f5ff;top:6px;left:7px;box-shadow:inset -3px -2px #4d8295}
+.tag{font-size:10px;color:var(--muted);margin-left:auto}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:10px}.hint{color:var(--muted);font-size:12px}.notice{border:1px solid #31516a;background:#10263a;padding:12px;border-radius:10px;color:#b9d8e9;margin:12px 0}
+#gameLayout{display:grid;grid-template-columns:1fr 285px;gap:15px}.map{min-height:420px;position:relative;overflow:hidden;background-color:#111e31;background-image:linear-gradient(#1d3045 1px,transparent 1px),linear-gradient(90deg,#1d3045 1px,transparent 1px);background-size:34px 34px;border:1px solid #31445d;border-radius:16px;padding:18px}
+.room{position:absolute;border:2px solid #49637e;background:#1a2a40;border-radius:12px;padding:10px;color:#c3d5e8;font-weight:800;font-size:11px;text-align:center;box-shadow:0 8px 20px #0004}
+.room small{display:block;color:#819bb6;font-weight:500}.r1{left:5%;top:8%;width:30%;height:25%}.r2{right:5%;top:8%;width:30%;height:25%}.r3{left:35%;top:39%;width:30%;height:24%}.r4{left:5%;bottom:7%;width:30%;height:22%}.r5{right:5%;bottom:7%;width:30%;height:22%}
+.playerPins{position:absolute;inset:0;pointer-events:none}.pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;text-shadow:0 2px 4px #000;max-width:75px}.pin .avatar{width:24px;height:28px}.pin b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:75px}
+.side{display:grid;align-content:start;gap:12px}.taskbar{height:9px;border-radius:20px;background:#25364c;overflow:hidden}.taskbar span{display:block;height:100%;background:linear-gradient(90deg,#42d5bc,#a1f29a);width:0}
+.task{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#18283d;border:1px solid #30445d;border-radius:10px;padding:9px}.task.done{opacity:.5;text-decoration:line-through}
+.meeting{max-width:760px;margin:auto}.votegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}.vote{display:flex;align-items:center;gap:8px;text-align:left}.vote.selected{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}
+.bigResult{text-align:center;padding:55px 15px}.bigResult .symbol{font-size:56px}.bigResult h1{margin:12px 0}
+footer{color:#60758e;text-align:center;font-size:10px;margin:26px 0}
+input{background:#0a1422;color:white;border:1px solid var(--line);padding:10px;border-radius:9px;width:100%}
+@media(max-width:760px){.grid,#gameLayout{grid-template-columns:1fr}.map{min-height:390px}.side{grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}header{padding:0 12px}}
+</style></head>
+<body>
+<header><div class="brand">✦ VOID <span>CREW</span></div><div class="status" id="connection">CONNECTING TO FREE4TALK…</div></header>
+<main>
+<section id="lobby" class="screen active">
+ <h1>Trust is a limited resource.</h1><p class="sub">A social deduction game for your Free4Talk room. Find the impostor before the ship goes dark.</p>
+ <div class="grid">
+  <div class="panel"><div class="row"><h2>ROOM ROSTER</h2><span class="tag" id="count">0 PLAYERS</span></div><div class="players" id="roster"></div><div class="notice" id="lobbyNotice">Open this app in the same Free4Talk room. Everyone who wants to play must open it.</div><div class="row"><span class="hint" id="hostLabel">Waiting for room owner…</span><button class="primary" id="startBtn" disabled>START GAME →</button></div></div>
+  <div class="panel stack"><h2>MISSION BRIEFING</h2><div class="row"><span class="hint">Minimum players</span><b>4</b></div><div class="row"><span class="hint">Crewmates</span><b>Complete tasks</b></div><div class="row"><span class="hint">Impostor</span><b>Blend in</b></div><div class="row"><span class="hint">Meetings</span><b>Discuss & vote</b></div><div class="row"><span class="hint">Game mode</span><b>Room multiplayer</b></div><div class="notice">Use your voice room to discuss. The game handles roles, tasks, reports and voting.</div><p class="hint">The session owner controls the shared game state. If they close the app, the current round may stop.</p></div>
+ </div>
+</section>
+<section id="play" class="screen">
+ <div class="row" style="margin-bottom:14px"><div><h1 id="phaseTitle">SHIP STATUS</h1><p class="sub" id="phaseSub">Complete your objectives.</p></div><div class="row"><button id="reportBtn" class="danger">⚑ REPORT / MEETING</button></div></div>
+ <div id="gameLayout">
+  <div class="map" id="map">
+   <div class="room r1">ENGINE ROOM<small>Power systems</small></div><div class="room r2">COMMS<small>Signal relay</small></div><div class="room r3">CENTRAL HUB<small>Ship navigation</small></div><div class="room r4">LAB<small>Sample analysis</small></div><div class="room r5">O2 GARDEN<small>Life support</small></div><div class="playerPins" id="pins"></div>
+  </div>
+  <aside class="side">
+   <div class="panel"><h2>YOUR STATUS</h2><div id="roleText">Unknown</div><div class="hint" id="roleHint"></div><div style="margin-top:14px"><div class="row"><span class="hint">CREW TASKS</span><b id="taskCount">0 / 0</b></div><div class="taskbar"><span id="taskProgress"></span></div></div></div>
+   <div class="panel"><h2>OBJECTIVES</h2><div id="tasks" class="stack"></div></div>
+   <div class="panel"><h2>SHIP LOG</h2><div id="log" class="hint">All systems nominal.</div></div>
+  </aside>
+ </div>
+</section>
+<section id="meeting" class="screen">
+ <div class="meeting panel"><div class="row"><div><h1>EMERGENCY MEETING</h1><p class="sub" id="meetingInfo">Discuss who seems suspicious.</p></div><span class="tag" id="voteTimer">VOTING</span></div><h2>CAST YOUR VOTE</h2><div id="voteGrid" class="votegrid"></div><div class="row" style="margin-top:16px"><span class="hint" id="voteStatus">Votes are private until everyone has voted.</span><button id="skipVote">SKIP VOTE</button></div></div>
+</section>
+<section id="result" class="screen"><div class="panel bigResult"><div class="symbol" id="resultSymbol">✦</div><h1 id="resultTitle">MISSION COMPLETE</h1><p class="sub" id="resultText"></p><div id="resultExtra" class="hint"></div><button id="backLobby" class="primary" style="margin-top:20px">RETURN TO LOBBY</button></div></section>
+</main><footer>VOID CREW · An independent Free4Talk community game · No accounts, tracking or payments</footer>
+<script>
+(()=>{'use strict';
+const ORIGIN='https://www.free4talk.com', $=id=>document.getElementById(id);
+const COLORS=['#e85c70','#46b8d0','#e8a34e','#9a7be8','#63c98d','#e477bd','#b5c35a','#6d9df0','#d88b63','#5ac6b4'];
+let me=null, people=[], ownerId=null, ready=false, display='NORMAL', state=null, selectedVote=null, myTasks=[], localLog='Waiting for game…';
+const isOwner=()=>me&&me.role==='OWNER';
+function send(to,data){if(!to)return;parent.postMessage({cmd:'MESSAGE',protocol:'TCP',to,data},ORIGIN)}
+function broadcast(data){people.filter(p=>p.id!==me?.id).forEach(p=>send(p.id,data))}
+function screen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
+function profile(id,kind='name'){return `https://www.free4talk.com/external-app-client.html?type=${kind}&id=${encodeURIComponent(id)}&fontSize=12px&fontWeight=700&color=%23eef5ff`;}
+function nameFrame(id){return `<iframe title="participant name" src="${profile(id)}" sandbox="allow-scripts allow-same-origin" style="border:0;width:100%;height:18px;pointer-events:none"></iframe>`}
+function playerCard(p,i){return `<div class="player"><div class="avatar" style="--c:${COLORS[i%COLORS.length]}"></div><div style="min-width:0;flex:1">${nameFrame(p.id)}</div><span class="tag">${p.id===ownerId?'HOST':'CREW'}</span></div>`}
+function roster(){let list=people.length?people:me?[me]:[];$('count').textContent=list.length+' PLAYERS';$('roster').innerHTML=list.map(playerCard).join('')||'<span class="hint">No players detected yet.</span>';$('hostLabel').textContent=isOwner()?'You are the session host.':'Session host manages the round.';$('startBtn').disabled=!isOwner()||list.length<4||!!state?.phase&&state.phase!=='lobby';$('startBtn').textContent=list.length<4?`NEED ${4-list.length} MORE`:'START GAME →'}
+function setConnection(t){$('connection').textContent=t}
+function snapshot(){if(state){broadcast({type:'STATE',state});render()}}
+function makeGame(){const ids=people.map(p=>p.id);let shuffled=[...ids].sort(()=>Math.random()-.5), impostors=shuffled.slice(0,ids.length>=7?2:1);let tasks={};ids.forEach(id=>tasks[id]=impostors.includes(id)?[]:['Restore engine','Calibrate comms','Analyze samples','Align navigation','Grow oxygen'].sort(()=>Math.random()-.5).slice(0,3).map((n,i)=>({id:i,name:n,done:false})));
+state={phase:'play',players:ids.map((id,i)=>({id,alive:true,role:impostors.includes(id)?'impostor':'crew',x:[18,78,50,18,78,50,30,70,40,60][i%10],y:[20,20,50,78,78,28,60,60,40,40][i%10]})),tasks, votes:{},meetingReason:'',round:1,log:'The round has started. Stay alert.'};snapshot()}
+function act(action){if(isOwner())handleAction(me.id,action);else send(ownerId,{type:'ACTION',action})}
+function handleAction(from,a){if(!isOwner()||!state)return;let p=state.players.find(x=>x.id===from);if(!p||!p.alive)return;
+ if(a.type==='TASK'&&state.phase==='play'&&p.role==='crew'){let t=state.tasks[from]?.find(x=>x.id===a.id);if(t&&!t.done){t.done=true;state.log='A crewmate completed an objective.';if(totalDone()===totalTasks())finish('crew','All ship tasks completed.');}}
+ if(a.type==='MEETING'&&state.phase==='play'){state.phase='meeting';state.votes={};state.meetingReason=a.reason||'A meeting was called.';state.log='Discussion time. Talk it out, then vote.';}
+ if(a.type==='VOTE'&&state.phase==='meeting'&&!state.votes[from]){state.votes[from]=a.target||'skip';if(Object.keys(state.votes).length>=state.players.filter(x=>x.alive).length)resolveVotes();}
+ snapshot()}
+function totalTasks(){return Object.values(state.tasks).flat().length}
+function totalDone(){return Object.values(state.tasks).flat().filter(t=>t.done).length}
+function resolveVotes(){let counts={};Object.values(state.votes).forEach(v=>counts[v]=(counts[v]||0)+1);let sorted=Object.entries(counts).filter(([k])=>k!=='skip').sort((a,b)=>b[1]-a[1]);if(sorted.length&&(!counts.skip||sorted[0][1]>counts.skip)&&(!sorted[1]||sorted[0][1]>sorted[1][1])){let out=state.players.find(p=>p.id===sorted[0][0]);if(out)out.alive=false;state.log='A player was voted out.';}else state.log='No one was ejected.';state.phase='play';state.votes={};checkWin()}
+function checkWin(){let alive=state.players.filter(p=>p.alive),imp=alive.filter(p=>p.role==='impostor').length,crew=alive.length-imp;if(!imp)finish('crew','The impostor team has been found.');else if(imp>=crew)finish('impostor','The impostors have taken over the ship.')}
+function finish(who,why){state.phase='result';state.winner=who;state.log=why}
+function render(){if(!state){screen('lobby');roster();return}
+ if(state.phase==='result'){screen('result');$('resultSymbol').textContent=state.winner==='crew'?'✦':'☠';$('resultTitle').textContent=state.winner==='crew'?'CREW VICTORY':'IMPOSTOR VICTORY';$('resultText').textContent=state.log;$('resultExtra').textContent='Roles are revealed when the host returns to the lobby.';return}
+ if(state.phase==='meeting'){screen('meeting');$('meetingInfo').textContent=state.meetingReason;$('voteStatus').textContent=Object.keys(state.votes||{}).length+' / '+state.players.filter(p=>p.alive).length+' votes received';$('voteGrid').innerHTML=state.players.filter(p=>p.alive).map((p,i)=>`<button class="vote ${selectedVote===p.id?'selected':''}" data-vote="${p.id}"><span class="avatar" style="--c:${COLORS[i%COLORS.length]}"></span>${p.id===me?.id?'You':nameFrame(p.id)}</button>`).join('');$('voteGrid').querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>{selectedVote=b.dataset.vote;act({type:'VOTE',target:selectedVote})});return}
+ screen('play');let mine=state.players.find(p=>p.id===me?.id);if(!mine){$('roleText').textContent='Spectating';$('roleHint').textContent='You joined after the round began.'}else{$('roleText').innerHTML=mine.role==='impostor'?'<b style="color:var(--red)">IMPOSTOR</b>':'<b style="color:var(--green)">CREWMATE</b>';$('roleHint').textContent=mine.role==='impostor'?'Blend in. Avoid suspicion.':'Complete your tasks and discuss suspicious behaviour.'}
+ let my=state.tasks[me?.id]||[],done=my.filter(t=>t.done).length;$('taskCount').textContent=done+' / '+my.length;$('taskProgress').style.width=(my.length?done/my.length*100:0)+'%';$('tasks').innerHTML=mine?.role==='impostor'?'<div class="hint">No crew tasks assigned. Observe and stay convincing.</div>':my.map(t=>`<div class="task ${t.done?'done':''}"><span>${t.done?'✓':'◇'} ${t.name}</span><button data-task="${t.id}" ${t.done||!mine?.alive?'disabled':''}>${t.done?'DONE':'DO'}</button></div>`).join('')||'<span class="hint">No tasks available.</span>';$('tasks').querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>act({type:'TASK',id:Number(b.dataset.task)}));
+ $('pins').innerHTML=state.players.map((p,i)=>`<div class="pin" style="left:${p.x}%;top:${p.y}%;opacity:${p.alive?1:.35}"><div class="avatar" style="--c:${COLORS[i%COLORS.length]}"></div><b>${p.id===me?.id?'YOU': 'CREW '+(i+1)}</b></div>`).join('');$('log').textContent=state.log;$('reportBtn').disabled=!mine?.alive||state.phase!=='play';$('phaseTitle').textContent='SHIP STATUS';$('phaseSub').textContent=mine?.alive?'Complete objectives. Watch the crew.':'You are out of the round.'}
+function reset(){if(!isOwner())return;state=null;selectedVote=null;broadcast({type:'RESET'});screen('lobby');roster()}
+$('startBtn').onclick=()=>{if(isOwner()&&people.length>=4)makeGame()};
+$('reportBtn').onclick=()=>act({type:'MEETING',reason:'Emergency meeting called. Discuss who seems suspicious.'});
+$('skipVote').onclick=()=>act({type:'VOTE',target:'skip'});
+$('backLobby').onclick=()=>reset();
+window.addEventListener('message',e=>{if(e.source!==parent||e.origin!==ORIGIN)return;let m=e.data;if(!m||typeof m!=='object')return;
+ if(m.cmd==='ME'){me=m.data;ownerId=me?.role==='OWNER'?me.id:ownerId;setConnection('CONNECTED · '+(me?.role||'PLAYER'));roster()}
+ if(m.cmd==='PARTICIPANT_LIST'){people=Array.isArray(m.data)?m.data:[];if(isOwner())ownerId=me.id;else ownerId=people.find(p=>p.role==='OWNER')?.id||ownerId;roster();if(state)render()}
+ if(m.cmd==='DISPLAY_MODE'){display=m.data;if(display==='MINIMIZED'){}}
+ if(m.cmd==='READY'){ready=true;setConnection('READY · FREE4TALK');parent.postMessage({cmd:'READY'},ORIGIN)}
+ if(m.cmd==='MESSAGE'){let d=m.data;if(!d||typeof d!=='object')return;if(d.type==='ACTION'&&isOwner())handleAction(m.from,d.action);if(d.type==='STATE'&&!isOwner()){state=d.state;render()}if(d.type==='RESET'&&!isOwner()){state=null;screen('lobby');roster()}}
+});
+parent.postMessage({cmd:'READY'},ORIGIN);
+setTimeout(()=>{if(!me)setConnection('PREVIEW MODE · OPEN INSIDE FREE4TALK');},1600);
+})();
+</script></body></html>
